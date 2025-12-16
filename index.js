@@ -12,21 +12,20 @@ const createWindow = () => {
         title: "Camel1 Live Stream Desktop", // Custom title
         
         webPreferences: {
-            // SECURITY BEST PRACTICE: Disable node integration in the renderer (website)
+            //  Disable node integration in the renderer
             nodeIntegration: false,
             
-            // SECURITY BEST PRACTICE: Isolate context for safe interaction
+            //  Isolate context for safe interaction
             contextIsolation: true, 
             
-            // *** CRUCIAL TWEAK: Inject the preload script ***
-            // This runs your preload.js file before the website content loads
+            // Inject the preload script 
+        
             preload: path.join(__dirname, 'preload.js'), 
         }
     });
 
     win.loadURL(targetUrl);
-    
-    // Optional: Open DevTools on start for easy debugging of your CSS/JS tweaks
+
     win.webContents.openDevTools();
 };
 
@@ -42,7 +41,7 @@ app.on("window-all-closed", () => {
 });
 
 app.on("activate", () => {
-    // Standard Electron behavior: On macOS, re-create a window when the dock icon is clicked
+ 
     if (BrowserWindow.getAllWindows().length === 0) {
         createWindow();
     }
