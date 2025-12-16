@@ -1,0 +1,20 @@
+{
+  "name": "camel-live-desktop-client",
+  "version": "1.0.0",
+  "description": "Live Football Matches",
+  "keywords": [
+    "Football",
+    "Sports"
+  ],
+  "license": "ISC",
+  "author": "iLine Technologies",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "npm run"
+  },
+  "devDependencies": {
+    "electron": "^39.2.7"
+  }
+}
